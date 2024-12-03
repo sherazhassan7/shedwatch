@@ -1,0 +1,38 @@
+# --- Firmware (PlatformIO) ---
+firmware/.pio/
+firmware/.vscode/.browse.c_cpp.db*
+firmware/.vscode/c_cpp_properties.json
+firmware/.vscode/launch.json
+firmware/.vscode/ipch/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# --- Field data that must never be committed ---
+# Raw card copies are archived read-only outside the repository, with SHA-256
+# manifests (data/README.md). Only curated tables belong in data/.
+# (No extension patterns such as *.CSV: on case-insensitive file systems Git
+# matches ignore patterns without regard to case, which would exclude the
+# curated .csv tables as well.)
+SWLOG/
+data/raw/
+CONFIG.TXT
+SESSION.TXT
+# Consent forms, site registers and unredacted photographs stay offline
+# (docs/INSTALLATION.md §9, docs/FIELD_LOG.md §5).
+offline/
+private/
+
+# --- Operating systems and editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
