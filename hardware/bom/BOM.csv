@@ -1,0 +1,47 @@
+Component,Description,Value,Footprint,Quantity,Unit_Cost_PKR,Total_Cost_PKR,Supplier,Notes
+T1,"Plug-in AC-AC transformer adapter, safety isolating, AC output","230 V AC in, 9 V AC out, >= 3 VA",external plug-in unit; 2-wire lead to J1,1,,,,Certified to its product standard (e.g. IEC 61558-2-6); plug for local sockets; genuine certification to be verified per batch (DESIGN.md 3.1).
+J1,"Connector for the T1 lead, keyed",2-pin,2-pin keyed connector or 5.08 mm terminal block,1,,,,Keyed or labelled so that nothing other than T1 can be connected (DESIGN.md 8).
+R1,"Resistor, thin film","261 kOhm, 1 %, <= 50 ppm/K",0805,1,,,,"Front-end divider, series arm (DESIGN.md 3.2)."
+R2,"Resistor, thin film","10 kOhm, 1 %, <= 50 ppm/K",0805,1,,,,"Front-end divider, to bias node B; k = 0.03690."
+C1,"Capacitor, C0G/NP0","22 nF, 50 V",0805,1,,,,"Anti-alias low-pass, 751 Hz with R1||R2; placed at GPIO34."
+D1,"Dual Schottky diode, series pair",BAT54S,SOT-23,1,,,,Clamps node X to 3V3 and GND.
+R3,Resistor,"100 kOhm, 1 %",0805,1,,,,"Bias divider, upper."
+R4,Resistor,"100 kOhm, 1 %",0805,1,,,,"Bias divider, lower; bias 1.65 V at 3.3 V."
+C2,"Capacitor, X7R","10 uF, 16 V",0805,1,,,,Bias node decoupling.
+U2,Wi-Fi/Bluetooth microcontroller module (radio unused),"ESP32-WROOM-32E, 4 MB flash","castellated module, 18 x 25.5 mm",1,,,,"A DevKit-class board can replace U2, U4, Q2, Q3, R10 and C3 for prototypes (DESIGN.md 4)."
+U4,USB-UART bridge,CP2102N or CH340C,per selected part,1,,,,Serial console and programming; not needed with a DevKit-class board.
+"Q2, Q3",NPN transistor,MMBT3904,SOT-23,2,,,,Auto-reset and boot-mode circuit for U4; not needed with a DevKit-class board.
+R10,Resistor,10 kOhm,0805,1,,,,EN pull-up (reset RC).
+C3,"Capacitor, X7R","1 uF, 16 V",0805,1,,,,EN reset delay (reset RC).
+"C8, C9, C10, C11","Capacitor, X7R","100 nF, 16 V",0805,4,,,,"Local decoupling at U2, U5, J3 and U3."
+D3,LED,green,0805,1,,,,Status LED on GPIO2.
+R16,Resistor,1 kOhm,0805,1,,,,LED series resistor.
+U5,Real-time clock with temperature-compensated crystal oscillator,DS3231SN,SO-16 wide,1,,,,+/-2 ppm from 0 to +40 C per datasheet.
+BT1,Coin cell and holder,CR2032 (non-rechargeable),CR2032 holder,1,,,,No charging path to BT1; remove it on breakout boards that have one (DESIGN.md 4).
+"R11, R12",Resistor,4.7 kOhm,0805,2,,,,I2C pull-ups to 3V3.
+J3,"microSD socket, push-push",microSD,per selected part,1,,,,"SPI mode, 4 MHz."
+SD1,microSD card,"8-32 GB, industrial or high-endurance, FAT32",-,1,,,,Spare cards for visits and one calibration card per project are additional (firmware/docs/CALIBRATION.md).
+"R13, R14",Resistor,10 kOhm,0805,2,,,,Pull-ups on CS and MISO.
+C4,"Capacitor, low ESR","100 uF, 10 V",1206 ceramic or tantalum,1,,,,Bulk capacitance at J3 for write-current peaks.
+PS1,Plug-in DC power adapter,"5 V, >= 1 A",external plug-in unit; lead to J2,1,,,,Certified; shares the socket with T1 so that SUPPLY_MISMATCH is meaningful (docs/INSTALLATION.md).
+J2,5 V input connector,USB-C (power only) or 2.1 mm barrel,per selected part,1,,,,
+F1,Resettable fuse (PTC),"hold current about 0.75 A, >= 6 V",1206,1,,,,5 V input; above charge plus load current.
+D4,TVS diode,SMBJ5.0A,SMB,1,,,,5 V input surge and ESD.
+D2,Schottky diode,"SS34 (3 A, 40 V)",SMA,1,,,,5 V to VSYS (load sharing).
+Q1,"P-channel MOSFET, logic level",AO3401A,SOT-23,1,,,,Load-sharing switch between cell and VSYS.
+R9,Resistor,100 kOhm,0805,1,,,,Q1 gate pull-down.
+U1,Li-ion linear charger with temperature (NTC) input,TP4056 or equivalent,ESOP-8,1,,,,"NTC input must be used, not tied off (DESIGN.md 5.1)."
+R15,Resistor,"2.0 kOhm, 1 %",0805,1,,,,"Charge-current programming, about 0.6 A per the charger datasheet."
+RT1,NTC thermistor,10 kOhm,"0603, or leaded against the cell",1,,,,Charging temperature window; network per the charger datasheet.
+BT2,Li-ion cell with protection circuit,"18650, 3.6-3.7 V nominal; capacity to be measured","18650 holder, through-hole",1,,,,Measure the capacity of every cell before use (DESIGN.md 5.3). Li-ion vs LiFePO4 is an open review item.
+"U6, Q4",Battery protection IC and dual MOSFET,"DW01A and FS8205A, or equivalent",SOT-23-6 and TSSOP-8,1,,,,Omit if BT2 is a protected cell.
+F2,Fuse in the cell's positive lead,rating to be selected in review,to be selected,1,,,,Protects against wiring faults between cell and board.
+U3,"Low-dropout regulator, 3.3 V","AP2112K-3.3 or equivalent, >= 500 mA",SOT-23-5,1,,,,Must hold 3V3 >= 3.0 V down to a 3.3 V cell.
+"C5, C6","Capacitor, X7R","10 uF, 16 V",0805,2,,,,Regulator input and output; values per the regulator datasheet.
+"R5, R6",Resistor,"100 kOhm, 1 %",0805,2,,,,Battery divider (VBAT/2) to GPIO35.
+C7,"Capacitor, X7R",100 nF,0805,1,,,,At GPIO35.
+R7,Resistor,"56 kOhm, 1 %",0805,1,,,,"5 V sense divider, upper."
+R8,Resistor,"100 kOhm, 1 %",0805,1,,,,"5 V sense divider, lower; 3.21 V at GPIO39 for 5.0 V."
+PCB1,Printed circuit board,"2-layer FR-4, 1.6 mm",about 80 x 60 mm (estimate),1,,,,"Not designed (hardware/pcb/README.md). See bom/README.md on the reported PKR 1,850."
+ENC1,"Enclosure, flame-retardant (UL 94 V-0 or equivalent), with strain reliefs",about 120 x 80 x 50 mm (estimate),-,1,,,,Not designed (hardware/enclosure/README.md).
+LBL1,Label,"logger ID, project contact, lithium battery warning",-,1,,,,No host information on the label.
