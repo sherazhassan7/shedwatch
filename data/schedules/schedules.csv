@@ -1,0 +1,1 @@
+schedule_id,feeder_id,source,source_reference,publication_date,retrieval_date,applicable_from,applicable_to,days_of_week,window_start_local,window_end_local,timezone,notes

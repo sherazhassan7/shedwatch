@@ -1,0 +1,6 @@
+schedule_id,feeder_id,source,source_reference,publication_date,retrieval_date,applicable_from,applicable_to,days_of_week,window_start_local,window_end_local,timezone,notes
+SYN-S01,SYN-F01,"SYNTHETIC - illustrative schedule, not an official notice",data/synthetic/generate_synthetic.py,2030-05-30,2030-05-31,2030-06-01,2030-06-16,DAILY,09:00,11:00,Asia/Karachi,superseded from 2030-06-10 by SYN-S02
+SYN-S02,SYN-F01,"SYNTHETIC - illustrative schedule, not an official notice",data/synthetic/generate_synthetic.py,2030-06-08,2030-06-08,2030-06-10,2030-06-16,DAILY,10:00,12:00,Asia/Karachi,revised notice
+SYN-S03,SYN-F02,"SYNTHETIC - illustrative schedule, not an official notice",data/synthetic/generate_synthetic.py,2030-05-30,2030-05-31,2030-06-01,2030-06-11,MON-SAT,14:00,16:00,Asia/Karachi,no window on Sundays
+SYN-S04,SYN-F02,"SYNTHETIC - illustrative schedule, not an official notice",data/synthetic/generate_synthetic.py,2030-06-13,2030-06-13,2030-06-14,2030-06-16,DAILY,14:00,16:00,Asia/Karachi,2030-06-12 and 2030-06-13 deliberately left without a schedule
+SYN-S05,SYN-F03,"SYNTHETIC - illustrative schedule, not an official notice",data/synthetic/generate_synthetic.py,2030-05-30,2030-05-31,2030-06-01,2030-06-16,DAILY,23:30,00:30,Asia/Karachi,window crosses midnight

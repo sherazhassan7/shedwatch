@@ -1,0 +1,1 @@
+event_id,logger_id,feeder_id,start_timestamp,end_timestamp,duration_seconds,minimum_voltage,event_type,data_quality_flag

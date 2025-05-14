@@ -1,0 +1,4 @@
+logger_id,start_timestamp,end_timestamp,cause,data_quality_flag
+SYN-L01,2030-06-05T11:46:40.000Z,2030-06-05T11:47:18.206Z,unclean_reset,SYNTHETIC
+SYN-L03,2030-06-09T03:59:19.000Z,2030-06-09T03:59:59.873Z,unclean_reset,SYNTHETIC
+SYN-L05,2030-06-12T04:19:42.767Z,2030-06-13T09:00:00.318Z,storage_failure,SYNTHETIC
