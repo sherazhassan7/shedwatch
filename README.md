@@ -149,7 +149,7 @@ Loggers operate at consenting host households, connected to sockets supplied dir
 
 A single logger cannot reliably distinguish a feeder-wide interruption from a household-level electrical fault. Shedwatch therefore uses independent observations across loggers assigned to the same feeder.
 
-A feeder-level interruption is identified when all active loggers assigned to that feeder report an interruption onset within a **60-second correlation window**. Events seen by only one logger are retained as local observations but excluded from the feeder-level interruption count.
+A feeder-level interruption is identified when all active loggers assigned to that feeder report an interruption onset within a **60-second correlation window**. Events seen by only one logger are retained as local observations, but they are excluded from the feeder-level interruption count.
 
 This approach reduces the likelihood of classifying a local household fault as a feeder outage, while accounting for logger availability during each observation period.
 
