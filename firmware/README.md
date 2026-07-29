@@ -181,7 +181,7 @@ Every status and event record is also echoed to the serial port.
 | DS3231 (I²C) | SDA 21, SCL 22 | |
 | Status LED | 2 | |
 
-Check these against the board files (hardware/schematic/) before flashing a new board revision.
+Check these against the board before flashing a new board revision.
 
 ## Porting to Arduino-ESP32 3.x / ESP-IDF 5
 
