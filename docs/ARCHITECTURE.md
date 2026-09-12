@@ -126,7 +126,7 @@ Clock agreement between loggers matters wherever records are combined: consensus
 
 | Directory | Part |
 |---|---|
-| `hardware/` | hardware design, KiCad files, bill of materials |
+| `hardware/` | hardware design, bill of materials, enclosure notes |
 | `firmware/` | logger firmware, host unit tests, calibration procedure |
 | `data/` | field tables, schemas, synthetic demonstration set and its generator |
 | `analysis/` | analysis package, notebooks, methods, figures |
