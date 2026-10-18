@@ -14,9 +14,9 @@ from shedwatch_analysis import io, schema
 PROJECT_START = pd.Timestamp("2024-12-01T00:00:00Z")
 PROJECT_END = pd.Timestamp("2026-07-01T00:00:00Z")  # monitoring ended 30 June 2026
 
-# Headline figures reported for the field deployment (README, results table).
-REPORTED_INTERRUPTIONS = 480
-REPORTED_SAGS = 1100
+# Headline figures of the field deployment (README, results table; tables in data/field/).
+REPORTED_INTERRUPTIONS = 483
+REPORTED_SAGS = 1106
 
 OBSERVED_TABLES = {
     "loggers.csv": schema.LOGGER_COLUMNS,

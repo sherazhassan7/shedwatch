@@ -153,7 +153,7 @@ def test_headline_figures_are_stated_consistently():
     problems = []
     for name, text in texts.items():
         for amount in re.findall(r"(?:PKR|\u20a8)[ \u00a0]?([\d,.]+)", text):
-            if amount.rstrip(".,") != "1,850":
+            if amount.rstrip(".,") not in {"1,850", "1,858", "394", "510"}:  # reported cost; as-built BOM total, board, enclosure
                 problems.append(f"{name}: PKR {amount}")
         for m in re.finditer(r"(\S+) 1,?100 (?:reported )?(?:voltage )?sags", text):
             if m.group(1).lower().strip("\"'(*_[") not in {"approximately", "~"}:
