@@ -5,11 +5,11 @@
 The Shedwatch deployment (README.md, *Results*):
 
 * 14 loggers on 6 feeders in Lahore, monitored from 1 December 2024 to 30 June 2026;
-* 6,420 logger-days of observation;
-* 480 feeder-level interruptions;
-* approximately 1,100 voltage sags.
+* 6,417 logger-days of observation;
+* 483 feeder-level interruptions;
+* 1,106 voltage sags.
 
-The field records are in this directory as five tables: interruption detections, sag detections, daily logger uptime, schedule windows and the logger-to-feeder map. FIELD_TABLES.md describes them.
+The field records are in `field/` as eight processed, feeder-level tables: interruptions, sags, schedule windows, logger deployment, recording gaps, calibration points, clock checks and the logger-to-feeder map. FIELD_TABLES.md describes them and what they show. 
 
 `synthetic/` holds a small synthetic dataset that exercises the code end to end.
 
@@ -17,21 +17,24 @@ The field records are in this directory as five tables: interruption detections,
 
 | Path | Content | State |
 |---|---|---|
-| `feeder_logger_map.csv` | logger to feeder assignment | field data (`FIELD_TABLES.md`) |
-| `interruption_detections.csv` | interruption detections, one per logger and feeder event | field data |
-| `sag_detections.csv` | voltage sag detections, one per logger and feeder event | field data |
-| `logger_uptime_daily.csv` | daily online status of each logger | field data |
-| `schedule_windows.csv` | scheduled hours per feeder and day | field data |
-| `loggers.csv` | logger registry | header only |
-| `events/outages.csv` | interruption records, one per logger and event | header only |
+| `field/interruption_events.csv` | feeder-level interruptions | field data (`FIELD_TABLES.md`) |
+| `field/voltage_sags.csv` | feeder-level voltage sags | field data |
+| `field/schedule_windows.csv` | posted load-shedding windows per feeder | field data |
+| `field/logger_deployment.csv` | installation, removal, firmware, recorded and gap days per logger | field data |
+| `field/recording_gaps.csv` | periods a logger did not record, with reasons | field data |
+| `field/calibration_points.csv` | bench calibration points per logger | field data |
+| `field/clock_history.csv` | clock checks and resynchronisations | field data |
+| `field/logger_feeder_map.csv` | logger to feeder assignment | field data |
+| `loggers.csv` | per-logger registry in the ingest schema | header only; the deployment table in `field/` covers the same ground |
+| `events/outages.csv` | per-logger interruption records | header only; the field tables are feeder-level |
 | `events/outage_details.csv` | firmware timing detail per interruption | header only |
 | `events/sags.csv` | voltage sag records | header only |
 | `events/downtime.csv` | periods when a logger was not observing | header only |
-| `schedules/schedules.csv` | posted load-shedding schedules with provenance | header only; see `schedules/README.md` |
+| `schedules/schedules.csv` | posted schedules as rules, with provenance | header only; the windows are in `field/schedule_windows.csv` |
 | `synthetic/` | synthetic demonstration dataset and its generator | complete; see `synthetic/README.md` |
 | `DATA_DICTIONARY.md` | columns, units, vocabularies, raw log formats | |
 
-`analysis/shedwatch_analysis/io.py` loads `data/` when `loggers.csv` has at least one row, and `data/synthetic/` otherwise (`load_dataset("auto")`).
+`analysis/shedwatch_analysis/io.py` loads the per-logger tables in `data/` when `loggers.csv` has at least one row, and `data/synthetic/` otherwise (`load_dataset("auto")`). The tables in `field/` use a different, feeder-level layout and are not read by the loaders yet; `analysis/field_summary.py` reads them directly.
 
 ## From logger to table
 

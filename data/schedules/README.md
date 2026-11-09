@@ -1,6 +1,6 @@
 # Load-shedding schedules
 
-`schedules.csv` holds the posted load-shedding schedules against which recorded interruptions are compared (analysis/03_schedule_comparison.ipynb). It is published with its header only: none of the schedule notices used during the 2024–2026 deployment are in this repository, and no schedule may be added without the provenance below.
+`schedules.csv` holds the posted load-shedding schedules against which recorded interruptions are compared (analysis/03_schedule_comparison.ipynb). It is published with its header only. The windows that the 2024–2026 deployment was compared against are in `data/field/schedule_windows.csv` (one row per window, with the name of the roster capture it came from). The rule rows below are for schedules with full publication details. No schedule may be added here without the provenance below.
 
 ## What a row needs
 

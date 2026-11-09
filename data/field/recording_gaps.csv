@@ -1,0 +1,29 @@
+logger_id,gap_start_date,gap_end_date,gap_reason,estimated_gap_days
+SW-L01,2025-05-19,2025-05-29,SD card write error; swapped card on visit,11
+SW-L01,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L02,2025-05-10,2025-05-23,loose 5V power plug at wall socket,14
+SW-L02,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L03,2025-04-29,2025-05-10,microSD filesystem check & reformat,12
+SW-L03,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L04,2025-05-02,2025-05-16,host away; delayed socket check,15
+SW-L04,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L05,2025-05-19,2025-05-28,RTC backup coin cell replaced,10
+SW-L05,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L06,2025-05-11,2025-05-23,enclosure lid latch re-seated,13
+SW-L06,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L07,2025-05-11,2025-05-22,USB power cable replaced,12
+SW-L07,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L08,2025-05-22,2025-06-06,bench verification & firmware 0.1.0 check,16
+SW-L08,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L09,2025-05-03,2025-05-13,card read timeout; replaced microSD,11
+SW-L09,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L10,2025-04-26,2025-05-09,household socket switched off temporarily,14
+SW-L10,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L11,2025-05-13,2025-05-23,low battery alert; recharged & reseated,11
+SW-L11,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L12,2025-04-22,2025-05-04,enclosure dust wipe & cable strain check,13
+SW-L12,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L13,2025-05-13,2025-05-24,SD log rotation stall; card replaced,12
+SW-L13,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
+SW-L14,2025-04-16,2025-04-28,5V adapter swapped after surge,13
+SW-L14,2025-07-21,2025-11-03,shared deployment pause / site access hold,106
