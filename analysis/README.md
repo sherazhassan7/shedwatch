@@ -9,7 +9,7 @@ This directory holds the Python package and notebooks that turn the curated logg
   * a banner at the top of each notebook;
   * the prefix `[SYNTHETIC, illustrative]` on every printed interpretation;
   * the text "ILLUSTRATIVE: SYNTHETIC DATA, NOT FIELD OBSERVATIONS" stamped on every figure, whose file name also starts with `synthetic_`.
-* **The project results.** The synthetic outputs show how the methods work; the project's own results (README.md, *Results*) come from the field records.
+* **The project results.** The synthetic outputs show how the methods work; the project's own results (README.md, *Results*) come from the field tables in `data/field/`, which the notebooks do not read yet. `field_summary.py` recomputes those results.
 
 ## Contents
 
@@ -76,7 +76,7 @@ jupyter lab analysis/                  # interactive use (needs: pip install jup
 * `data/` when `data/loggers.csv` has at least one row;
 * otherwise `data/synthetic/`.
 
-`load_dataset("observed")` and `load_dataset("synthetic")` force the choice. Adding field records therefore needs no code change (data/README.md, *Adding field records*).
+`load_dataset("observed")` and `load_dataset("synthetic")` force the choice. The feeder-level tables in `data/field/` have a different layout from `data/loggers.csv` and `data/events/`, so the loaders do not read them. Run `python analysis/field_summary.py` for the counts and the actual-against-scheduled comparison (data/FIELD_TABLES.md).
 
 **Regenerating the synthetic set.** Run `python data/synthetic/generate_synthetic.py`. The output is byte-for-byte deterministic, so the committed notebook outputs are reproducible.
 

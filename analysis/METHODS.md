@@ -309,7 +309,7 @@ Across feeders, results are **pooled as ratios of sums**: hours are summed over 
 
 ### 5.4 The 34 % result
 
-How the reported 34 % may be read and checked is set out in data/FIELD_TABLES.md, *The reported 34 %*.
+The field tables give $R = 0.344$ over all 497 scheduled windows and $R = 0.617$ over the 413 windows in periods when the feeders were observed. The first is the reported 34 %; the second leaves out the 153 scheduled hours that fall in the shared recording pause. Both are set out in data/FIELD_TABLES.md, *Actual against scheduled interruption time*, together with $U = 99.0\,\%$ and $H = 1.6\,\%$.
 
 ### 5.5 Uncertainty
 

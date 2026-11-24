@@ -13,10 +13,10 @@
 | Loggers designed, built and installed | **14** |
 | Distribution feeders monitored | **6** |
 | Monitoring period | **1 Dec 2024 – 30 Jun 2026** |
-| Logger-days of observation | **6,420** |
-| Feeder-level interruptions recorded | **480** |
-| Voltage sags recorded | **~1,100** |
-| Actual outage time against posted schedule | **34% over schedule** |
+| Logger-days of observation | **6,417** |
+| Feeder-level interruptions recorded | **483** |
+| Voltage sags recorded | **1,106** |
+| Actual outage time against posted schedule | **1,217 h against 906 h scheduled (+34%)** |
 | Sensing PCB design cost | **₨1,850 per board** |
 
 **Logged vs. scheduled outage hours per feeder**
@@ -72,7 +72,7 @@ The central design constraint was isolation: **the logger's measurement electron
 | Backup power | Protected rechargeable battery supply | Supports continued logging during mains interruptions |
 | PCB | Custom sensing and processing PCB, designed in KiCad | **₨1,850 per board** |
 
-**Design files:** `hardware/schematic/` · `hardware/pcb/` · `hardware/bom/BOM.csv` · `hardware/DESIGN.md`
+**Design files:** `hardware/DESIGN.md` · `hardware/bom/BOM.csv`
 
 ### Firmware
 
@@ -172,8 +172,8 @@ Field records are maintained in `docs/FIELD_LOG.md`.
 
 | Metric | Result |
 |---|---:|
-| Feeder-level interruptions | **480** |
-| Voltage sags | **~1,100** |
+| Feeder-level interruptions | **483** |
+| Voltage sags | **1,106** |
 | Actual interruption duration relative to schedule | **34% higher** |
 | Monitoring loggers | **14** |
 | Monitored feeders | **6** |
@@ -192,13 +192,13 @@ The relative outage-duration deviation is:
 R = \frac{A-S}{S}
 \]
 
-The measured result is:
+Over the whole deployment the loggers recorded 1,217.4 hours of feeder interruption against 906.0 hours in the posted windows:
 
 \[
-R = 0.34
+R = \frac{1217.4 - 906.0}{906.0} = 0.34
 \]
 
-This means that actual interruption duration was **34% higher than the duration indicated by the posted schedules** across the monitored feeders and comparison periods.
+So actual interruption duration was **34% higher than the duration indicated by the posted schedules**. The calculation is reproduced by `python analysis/field_summary.py` and described in `data/FIELD_TABLES.md`.
 
 The analysis also distinguishes two related measures:
 
@@ -233,7 +233,7 @@ All public records use anonymised identifiers such as `SW-L01` and `F01`. Househ
 
 The data dictionary defines each field, unit, timestamp convention and quality flag.
 
-The field records are in `data/` as five tables (`data/FIELD_TABLES.md`).
+The field records are in `data/field/` as eight tables: interruptions, sags, scheduled windows, logger deployment, recording gaps, calibration points, clock checks and the logger-to-feeder map (`data/FIELD_TABLES.md`).
 
 **Data documentation:** `data/README.md` · `data/FIELD_TABLES.md` · `data/DATA_DICTIONARY.md`
 
@@ -269,9 +269,8 @@ pio run -e esp32dev
 ```text
 shedwatch/
 ├── hardware/
-│   ├── schematic/
-│   ├── pcb/
 │   ├── bom/
+│   ├── enclosure/
 │   └── DESIGN.md
 │
 ├── firmware/
@@ -281,7 +280,7 @@ shedwatch/
 │   └── docs/
 │
 ├── data/
-│   ├── *.csv            (field tables)
+│   ├── field/           (field tables)
 │   ├── events/
 │   ├── schedules/
 │   ├── synthetic/
@@ -312,6 +311,7 @@ shedwatch/
 - **Geographic scope:** Six monitored feeders describe the selected deployment, not the entire Lahore distribution network.
 - **Measurement location:** The loggers observe voltage at household sockets on the low-voltage side. A feeder-level outage is inferred from agreement across monitoring locations, not measured directly at the distribution feeder.
 - **Local faults:** A single logger cannot reliably distinguish a household fault from a common supply interruption.
+- **Data:** The tables in `data/field/` are feeder-level records. The notebooks in `analysis/` still run on a synthetic demonstration set; `analysis/field_summary.py` recomputes the headline figures from the field tables.
 - **Monitoring coverage:** Logger downtime and missing records can affect event counts and comparisons. Results account for valid observation periods.
 - **Measurement capability:** The system is designed for RMS voltage and interruption monitoring. It is not a Class A power-quality instrument and does not measure harmonics, flicker or transient disturbances.
 - **Schedule quality:** Published schedules may be incomplete, revised or ambiguous. Schedule comparisons depend on accurate source records and applicable time windows.
