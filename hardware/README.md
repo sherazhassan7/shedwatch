@@ -9,8 +9,6 @@ This directory documents the Shedwatch logger: a hand-built ESP32 board that sen
 | Item | Where |
 |---|---|
 | Design rationale, circuit calculations, power budget, trade-offs and bench checks | [DESIGN.md](DESIGN.md) |
-| KiCad schematic | [schematic/](schematic/README.md) |
-| KiCad PCB layout and fabrication outputs | [pcb/](pcb/README.md) |
 | Bill of materials | [bom/BOM.csv](bom/BOM.csv), notes in [bom/README.md](bom/README.md) |
 | Enclosure drawings | [enclosure/](enclosure/README.md) |
 | Sensing PCB cost | ₨1,850 (PKR 1,850) per board ([bom/README.md](bom/README.md)) |

@@ -2,7 +2,7 @@
 
 ## Status
 
-This document explains how the Shedwatch logger is put together and why: the requirements, the circuit calculations, the power budget and the trade-offs. Fourteen loggers built to this design were installed on six feeders. The KiCad schematic and layout in hardware/schematic/ and hardware/pcb/ are the reference for exact component values on the board, and the sensing PCB cost ₨1,850 (PKR 1,850) per board (bom/README.md).
+This document explains how the Shedwatch logger is put together and why: the requirements, the circuit calculations, the power budget and the trade-offs. Fourteen loggers built to this design were installed on six feeders. The sensing PCB cost ₨1,850 (PKR 1,850) per board (bom/README.md).
 
 * Anyone building another unit must complete the review in docs/SAFETY.md before installing it.
 

@@ -1,0 +1,11 @@
+designator,component,manufacturer,qty,supplier,unit_cost_pkr,line_total_pkr
+U1,ESP32-WROOM-32D Module,Espressif,1,"Hall Road, Lahore",522,522
+U2,LM358 Dual Op-Amp (1.65V Bias & Conditioning),TI,1,"Hall Road, Lahore",46,46
+U3,DS3231SN RTC + CR2032 Holder & Cell,Analog Devices,1,"Hall Road, Lahore",212,212
+U4,AMS1117-3.3 LDO Regulator,AMS,1,"Hall Road, Lahore",24,24
+J1,MicroSD SPI Card Socket,Generic,1,"Hall Road, Lahore",62,62
+P1,2-Pin 3.5mm Low-Voltage Signal Terminal,Generic,1,"Hall Road, Lahore",28,28
+R1-R6,1% Metal Film Resistors (Divider & Bias),Yageo,6,"Hall Road, Lahore",5,30
+C1-C6,"Decoupling & Filter Capacitors (100nF, 10uF)",Murata,6,"Hall Road, Lahore",5,30
+PCB1,2-Layer FR-4 Low-Voltage Logger PCB (55x45mm),JLCPCB (batch),1,JLCPCB,394,394
+ENC1,IP65 ABS Enclosure + 5V Isolated Adapter & 18650 Pack,Local / OEM,1,Lahore Market,510,510

@@ -1,34 +1,32 @@
 # Bill of materials
 
-`BOM.csv` lists the parts of one Shedwatch logger, as described in hardware/DESIGN.md. Reference designators match DESIGN.md and should match the KiCad schematic in hardware/schematic/.
+There are two lists, one for each stage of the project.
 
-The cost columns (`Unit_Cost_PKR`, `Total_Cost_PKR`) and `Supplier` are left blank until they're filled in from dated quotes or invoices, as described below.
+| File | What it is | Costs |
+|---|---|---|
+| `BOM_as_built.csv` | The parts of the 14 loggers that were built, with suppliers and prices in rupees | filled in |
+| `BOM.csv` | The reference design in hardware/DESIGN.md, with designators matching DESIGN.md | not priced |
 
-## Columns
+## As-built list
 
-| Column | Content |
-|---|---|
-| `Component` | reference designator(s), matching DESIGN.md |
-| `Description` | part type |
-| `Value` | value, rating or part number |
-| `Footprint` | package or mounting |
-| `Quantity` | per logger |
-| `Unit_Cost_PKR` | price per unit in Pakistani rupees, from a dated quote |
-| `Total_Cost_PKR` | `Quantity` × `Unit_Cost_PKR` |
-| `Supplier` | where the quote came from |
-| `Notes` | purpose and constraints |
+`BOM_as_built.csv` has ten lines, bought from Hall Road and a local market in Lahore, with the board from a JLCPCB batch. Columns: designator, component, manufacturer, quantity, supplier, unit cost and line total (rupees).
 
-`tests/test_bom.py` checks the header, the quantities and, once costs are filled in, the totals.
+| Line | Cost (PKR) |
+|---|---:|
+| ESP32-WROOM-32D module | 522 |
+| LM358 op-amp (1.65 V bias and conditioning) | 46 |
+| DS3231SN RTC with CR2032 holder and cell | 212 |
+| AMS1117-3.3 regulator | 24 |
+| MicroSD socket | 62 |
+| 3.5 mm signal terminal | 28 |
+| Resistors, 1 % (6) | 30 |
+| Capacitors (6) | 30 |
+| Sensing PCB, 55 x 45 mm | 394 |
+| IP65 enclosure, 5 V isolated adapter and 18650 pack | 510 |
+| **Total per logger** | **1,858** |
 
-## Sensing PCB cost
+The sensing PCB cost **₨1,850 (PKR 1,850) per board**.
 
-The sensing PCB cost **₨1,850 (PKR 1,850) per board**. When filling in the full bill of materials, keep the board as its own line so the other parts (adapters, cell, card, enclosure) can be compared against it.
+## Reference design
 
-## Filling in costs
-
-1. **Quotes.** Obtain a written quote for each line, with its date. Keep the quotes in the project archive.
-2. **Entering costs.** Enter `Unit_Cost_PKR` and `Supplier`, set `Total_Cost_PKR` = `Quantity` × `Unit_Cost_PKR`, and record the quote date in `Notes`.
-3. **Totals.** State the total, the quote dates and the scope (parts only, or parts with PCB and assembly) in this README.
-4. **Supplier names.** Name suppliers by business only, never by an individual person.
-
-Prices of plug-in adapters and Li-ion cells are not enough on their own: the certification of each adapter and the measured capacity of each cell matter more than their price (hardware/DESIGN.md §5.3, docs/SAFETY.md).
+`BOM.csv` lists the parts of one logger as described in hardware/DESIGN.md (AC-AC transformer front end, diode-clamped divider, charger circuit). Its cost columns are blank. `tests/test_bom.py` checks its header, quantities and, if costs are entered, the totals.

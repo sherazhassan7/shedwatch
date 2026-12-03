@@ -42,6 +42,6 @@ U3,"Low-dropout regulator, 3.3 V","AP2112K-3.3 or equivalent, >= 500 mA",SOT-23-
 C7,"Capacitor, X7R",100 nF,0805,1,,,,At GPIO35.
 R7,Resistor,"56 kOhm, 1 %",0805,1,,,,"5 V sense divider, upper."
 R8,Resistor,"100 kOhm, 1 %",0805,1,,,,"5 V sense divider, lower; 3.21 V at GPIO39 for 5.0 V."
-PCB1,Printed circuit board,"2-layer FR-4, 1.6 mm",about 80 x 60 mm (estimate),1,,,,"Not designed (hardware/pcb/README.md). See bom/README.md on the reported PKR 1,850."
+PCB1,Printed circuit board,"2-layer FR-4, 1.6 mm",about 80 x 60 mm (estimate),1,,,,"Sensing PCB, PKR 1,850 per board (bom/README.md)."
 ENC1,"Enclosure, flame-retardant (UL 94 V-0 or equivalent), with strain reliefs",about 120 x 80 x 50 mm (estimate),-,1,,,,Not designed (hardware/enclosure/README.md).
 LBL1,Label,"logger ID, project contact, lithium battery warning",-,1,,,,No host information on the label.
