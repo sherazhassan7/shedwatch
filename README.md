@@ -153,7 +153,7 @@ The deployment comprises **14 loggers across six distribution feeders**.
 
 Loggers operate at consenting host households, connected to sockets supplied directly by the utility rather than through a UPS, inverter or generator. Monitoring is plug-in based and does not require opening household distribution boards or electricity meters.
 
-![Logger SW-L04 on feeder F02, wall-mounted below a household socket with its lead plugged in](docs/images/installed-sw-l04.jpg)
+![Shedwatch logger SW-L04 on feeder F02, wall-mounted below a household socket, with a printed ID and feeder label, status LED and microSD slot](docs/images/installed-sw-l04.jpg)
 
 *Logger SW-L04 on feeder F02, installed at a host socket.*
 
