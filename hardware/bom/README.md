@@ -21,7 +21,7 @@ There are two lists, one for each stage of the project.
 | 3.5 mm signal terminal | 28 |
 | Resistors, 1 % (6) | 30 |
 | Capacitors (6) | 30 |
-| Sensing PCB, 55 x 45 mm | 394 |
+| Sensing PCB, about 125 x 50 mm | 394 |
 | IP65 enclosure, 5 V isolated adapter and 18650 pack | 510 |
 | **Total per logger** | **1,858** |
 

@@ -4,6 +4,7 @@
 
 This document explains how the Shedwatch logger is put together and why: the requirements, the circuit calculations, the power budget and the trade-offs. Fourteen loggers built to this design were installed on six feeders. The sensing PCB cost ₨1,850 (PKR 1,850) per board (bom/README.md).
 
+* The built board (revision 1.2, photo in hardware/README.md) senses the supply with a ZMPT101B 2 mA / 2 mA voltage transformer behind series resistors from screw terminal J1, followed by an op-amp stage (U2), with a slot milled between the sensing and logic sides and power over USB-C. Sections 3 and 5 work through the reference design with an AC-AC adapter and divider.
 * Anyone building another unit must complete the review in docs/SAFETY.md before installing it.
 
 ## 1. Requirements

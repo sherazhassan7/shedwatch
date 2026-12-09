@@ -13,6 +13,12 @@ This directory documents the Shedwatch logger: a hand-built ESP32 board that sen
 | Enclosure drawings | [enclosure/](enclosure/README.md) |
 | Sensing PCB cost | ₨1,850 (PKR 1,850) per board ([bom/README.md](bom/README.md)) |
 
+## The board as built
+
+![Logger board revision 1.2](../docs/images/pcb-rev1-2.jpg)
+
+Revision 1.2 is about 125 x 50 mm. Mains enters at the screw terminal J1 and passes through series resistors to a ZMPT101B 2 mA / 2 mA voltage transformer, whose secondary feeds the op-amp U2 and the ESP32 ADC. A slot is milled in the board between this sensing side and the logic side. The ESP32-WROOM-32 (U3), the DS3231SN clock (U4) with its CR2032 cell, the microSD socket (J2) and a USB-C 5 V input (U1) sit on the logic side, with a green and a red status LED. The sections below describe the reference design and its calculations.
+
 ## The design in brief
 
 * **Isolation.** The 230 V supply is sensed through a certified plug-in AC-AC transformer, and the logger runs from a certified plug-in 5 V adapter. Everything at mains voltage stays inside those two adapters, so the logger's own board and enclosure carry only extra-low voltage.

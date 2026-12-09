@@ -7,5 +7,5 @@ J1,MicroSD SPI Card Socket,Generic,1,"Hall Road, Lahore",62,62
 P1,2-Pin 3.5mm Low-Voltage Signal Terminal,Generic,1,"Hall Road, Lahore",28,28
 R1-R6,1% Metal Film Resistors (Divider & Bias),Yageo,6,"Hall Road, Lahore",5,30
 C1-C6,"Decoupling & Filter Capacitors (100nF, 10uF)",Murata,6,"Hall Road, Lahore",5,30
-PCB1,2-Layer FR-4 Low-Voltage Logger PCB (55x45mm),JLCPCB (batch),1,JLCPCB,394,394
+PCB1,2-Layer FR-4 Low-Voltage Logger PCB (about 125x50mm),JLCPCB (batch),1,JLCPCB,394,394
 ENC1,IP65 ABS Enclosure + 5V Isolated Adapter & 18650 Pack,Local / OEM,1,Lahore Market,510,510

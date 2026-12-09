@@ -4,6 +4,10 @@
 
 **Sheraz Hassan**, Founder & Field Engineer · Lahore, Pakistan
 
+![Shedwatch logger board, revision 1.2, with the ESP32 module, DS3231 clock, microSD socket, voltage-sensing stage and USB-C input](docs/images/pcb-rev1-2.jpg)
+
+*The Shedwatch logger board, revision 1.2: ZMPT101B voltage-sensing stage on the left, ESP32, DS3231 clock and microSD socket on the right.*
+
 ---
 
 ## At a glance
@@ -64,17 +68,13 @@ The central design constraint was isolation: **the logger's measurement electron
 
 | Block | Configuration | Purpose |
 |---|---|---|
-| Mains isolation | Isolated 230 V AC sensing interface | Separates the monitored supply from the measurement electronics |
-| Signal conditioning | 1.65 V ADC bias; filtered input; 3.3 V ADC range | Centres the waveform within the ESP32 ADC's usable range |
+| Mains isolation | ZMPT101B voltage transformer behind a series resistor; board slotted between the sensing and logic sides | Separates the monitored supply from the measurement electronics |
+| Signal conditioning | LM358 op-amp stage; 1.65 V ADC bias; filtered input; 3.3 V ADC range | Centres the waveform within the ESP32 ADC's usable range |
 | Processor | ESP32-WROOM-32; 2 kHz sampling | Provides 40 samples per 50 Hz cycle |
 | Timekeeping | DS3231 RTC with backup cell | Maintains timestamps through supply interruptions |
 | Storage | microSD over SPI; CSV records | Enables straightforward extraction and analysis |
-| Backup power | Protected rechargeable battery supply | Supports continued logging during mains interruptions |
+| Power | 5 V isolated adapter over USB-C; 18650 pack | Supports continued logging during mains interruptions |
 | PCB | Custom sensing and processing PCB, designed in KiCad | **₨1,850 per board** |
-
-![Shedwatch logger board, revision 1.2, with the ESP32 module, DS3231 clock, microSD socket, voltage-sensing stage and USB-C input](docs/images/pcb-rev1-2.jpg)
-
-*The logger board, revision 1.2: voltage-sensing stage on the left, ESP32, DS3231 clock with its backup cell and the microSD socket on the right.*
 
 ![A logger in its enclosure reading 228.5 V beside a handheld meter reading 228.6 V on the same socket strip](docs/images/bench-check.jpg)
 
