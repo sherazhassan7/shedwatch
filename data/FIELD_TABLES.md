@@ -47,7 +47,7 @@ The first row is the 34 % in the README: total interruption time against total s
 
 ## Limits
 
-* **Feeder-level only.** Per-logger events are not in the tables, so `data/events/`, `loggers.csv` and `data/schedules/schedules.csv` stay empty, and the notebooks and figures in `analysis/` still run on the synthetic set (`data/synthetic/`). Their outputs illustrate the methods and are not results from these tables.
+* **Per-logger tables.** `data/loggers.csv`, `data/events/` and `data/schedules/schedules.csv` are generated from these tables by `analysis/build_curated_tables.py`. Events are written once per recording logger on the feeder and flagged `FEEDER_DERIVED`. The notebooks and figures in `analysis/` run on the synthetic set (`data/synthetic/`), because notebook 01 needs raw firmware logs.
 * **Licence.** CC BY 4.0, as stated in `data/README.md`.
 
 ## Recomputing

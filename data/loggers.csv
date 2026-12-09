@@ -1,1 +1,15 @@
 logger_id,feeder_id,installation_date,removal_date,uptime_percentage,firmware_version,status
+SW-L01,F01,2024-12-01,2026-06-30,79.7,0.1.0,completed
+SW-L02,F01,2024-12-01,2026-06-30,79.2,0.1.0,completed
+SW-L03,F01,2024-12-01,2026-06-30,79.5,0.1.0,completed
+SW-L04,F02,2024-12-01,2026-06-30,79.0,0.1.0,completed
+SW-L05,F02,2024-12-01,2026-06-30,79.9,0.1.0,completed
+SW-L06,F03,2024-12-01,2026-06-30,79.4,0.1.0,completed
+SW-L07,F03,2024-12-01,2026-06-30,79.5,0.1.0,completed
+SW-L08,F04,2024-12-01,2026-06-30,78.9,0.1.0,completed
+SW-L09,F04,2024-12-01,2026-06-30,79.7,0.1.0,completed
+SW-L10,F05,2024-12-01,2026-06-30,79.2,0.1.0,completed
+SW-L11,F05,2024-12-01,2026-06-30,79.7,0.1.0,completed
+SW-L12,F06,2024-12-01,2026-06-30,79.4,0.1.0,completed
+SW-L13,F06,2024-12-01,2026-06-30,79.5,0.1.0,completed
+SW-L14,F06,2024-12-01,2026-06-30,79.4,0.1.0,completed

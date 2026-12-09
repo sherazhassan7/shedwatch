@@ -181,7 +181,7 @@ The installation or removal time in the registry is wrong, or records from bench
 
 ### Notebooks print "synthetic" although field data were added
 
-`io.load_dataset("auto")` uses field data only when `data/loggers.csv` has at least one row. Check that the registry was saved with its header unchanged. The loaders reject any header that differs from the schema, and the error names the columns.
+The notebooks load the synthetic set on purpose (analysis/README.md). `io.load_dataset("auto")` uses field data only when `data/loggers.csv` has at least one row. Check that the registry was saved with its header unchanged. The loaders reject any header that differs from the schema, and the error names the columns.
 
 ### PlatformIO build fails after an update
 

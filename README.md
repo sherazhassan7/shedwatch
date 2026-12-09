@@ -72,7 +72,15 @@ The central design constraint was isolation: **the logger's measurement electron
 | Backup power | Protected rechargeable battery supply | Supports continued logging during mains interruptions |
 | PCB | Custom sensing and processing PCB, designed in KiCad | **₨1,850 per board** |
 
-**Design files:** `hardware/DESIGN.md` · `hardware/bom/BOM.csv`
+![Shedwatch logger board, revision 1.2, with the ESP32 module, DS3231 clock, microSD socket, voltage-sensing stage and USB-C input](docs/images/pcb-rev1-2.jpg)
+
+*The logger board, revision 1.2: voltage-sensing stage on the left, ESP32, DS3231 clock with its backup cell and the microSD socket on the right.*
+
+![A logger in its enclosure reading 228.5 V beside a handheld meter reading 228.6 V on the same socket strip](docs/images/bench-check.jpg)
+
+*Bench check: the logger's display (228.5 V) beside a handheld meter (228.6 V) on the same socket strip.*
+
+**Design files:** `hardware/DESIGN.md` · `hardware/bom/BOM.csv` · `hardware/bom/BOM_as_built.csv`
 
 ### Firmware
 
@@ -144,6 +152,10 @@ The deployment comprises **14 loggers across six distribution feeders**.
 | **Total** | | **14** |
 
 Loggers operate at consenting host households, connected to sockets supplied directly by the utility rather than through a UPS, inverter or generator. Monitoring is plug-in based and does not require opening household distribution boards or electricity meters.
+
+![Logger SW-L04 on feeder F02, wall-mounted below a household socket with its lead plugged in](docs/images/installed-sw-l04.jpg)
+
+*Logger SW-L04 on feeder F02, installed at a host socket.*
 
 ### Identifying a feeder interruption
 
@@ -311,7 +323,7 @@ shedwatch/
 - **Geographic scope:** Six monitored feeders describe the selected deployment, not the entire Lahore distribution network.
 - **Measurement location:** The loggers observe voltage at household sockets on the low-voltage side. A feeder-level outage is inferred from agreement across monitoring locations, not measured directly at the distribution feeder.
 - **Local faults:** A single logger cannot reliably distinguish a household fault from a common supply interruption.
-- **Data:** The tables in `data/field/` are feeder-level records. The notebooks in `analysis/` still run on a synthetic demonstration set; `analysis/field_summary.py` recomputes the headline figures from the field tables.
+- **Data:** The notebooks in `analysis/` run on a synthetic demonstration set; `analysis/field_summary.py` recomputes the headline figures from the field tables in `data/field/`.
 - **Monitoring coverage:** Logger downtime and missing records can affect event counts and comparisons. Results account for valid observation periods.
 - **Measurement capability:** The system is designed for RMS voltage and interruption monitoring. It is not a Class A power-quality instrument and does not measure harmonics, flicker or transient disturbances.
 - **Schedule quality:** Published schedules may be incomplete, revised or ambiguous. Schedule comparisons depend on accurate source records and applicable time windows.

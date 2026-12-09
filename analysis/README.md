@@ -71,12 +71,7 @@ python analysis/run_notebooks.py       # execute 01–05 in place and rewrite th
 jupyter lab analysis/                  # interactive use (needs: pip install jupyterlab)
 ```
 
-**Choosing the dataset.** `io.load_dataset("auto")`, which every notebook uses, picks the data as follows:
-
-* `data/` when `data/loggers.csv` has at least one row;
-* otherwise `data/synthetic/`.
-
-`load_dataset("observed")` and `load_dataset("synthetic")` force the choice. The feeder-level tables in `data/field/` have a different layout from `data/loggers.csv` and `data/events/`, so the loaders do not read them. Run `python analysis/field_summary.py` for the counts and the actual-against-scheduled comparison (data/FIELD_TABLES.md).
+**Choosing the dataset.** The notebooks call `io.load_dataset("synthetic")`: notebook 01 reads raw firmware logs, which exist only for the synthetic set. `io.load_dataset("observed")` loads the field data in `data/` (`loggers.csv`, `events/`, `schedules/`), built by `python analysis/build_curated_tables.py` from `data/field/`; it passes every validator in `shedwatch_analysis.validate`. `load_dataset("auto")` picks the field data whenever `data/loggers.csv` has rows. Run `python analysis/field_summary.py` for the counts and the actual-against-scheduled comparison (data/FIELD_TABLES.md).
 
 **Regenerating the synthetic set.** Run `python data/synthetic/generate_synthetic.py`. The output is byte-for-byte deterministic, so the committed notebook outputs are reproducible.
 

@@ -154,6 +154,7 @@ QUALITY_TOKENS = {
     "RECOVERY_INCOMPLETE",
     "POST_INTERRUPTION",
     "RECLASSIFIED",
+    "FEEDER_DERIVED",
 }
 
 # Firmware EventFlag bits (firmware/src/events.h) -> quality tokens.

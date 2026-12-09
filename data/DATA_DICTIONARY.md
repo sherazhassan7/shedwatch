@@ -152,6 +152,7 @@ Where two rules for the same feeder cover the same local date, the rule with the
 | `RECOVERY_INCOMPLETE` | After the interruption the voltage did not recover above 211.6 V within 60 s. |
 | `POST_INTERRUPTION` | A sag that continues an incomplete recovery. It starts at the end of the interruption. |
 | `RECLASSIFIED` | A below-threshold period shorter than the 20 ms minimum interruption, reported as a sag. |
+| `FEEDER_DERIVED` | Written from a feeder-level field record, once for each logger that was recording on the feeder, with the feeder's timestamps (`analysis/build_curated_tables.py`). |
 
 ## Firmware flag bits
 
